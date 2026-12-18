@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create and download a personalized certificate of appreciation.">
+  <title>Certificate Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Alex+Brush&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-mark">✦</div>
+    <div>
+      <p class="eyebrow">CERTIFICATE SERVICES</p>
+      <h1>Certificate Generator</h1>
+      <p class="subtitle">Enter your details, preview your certificate, and download it.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel" aria-labelledby="form-title">
+      <div class="section-heading">
+        <span class="step">01</span>
+        <div>
+          <h2 id="form-title">Your details</h2>
+          <p>Complete the fields below to personalize your certificate.</p>
+        </div>
+      </div>
+
+      <form id="certificateForm">
+        <label for="fullName">Full name</label>
+        <input id="fullName" name="fullName" type="text" maxlength="70" placeholder="Enter your complete name" autocomplete="name" required>
+
+        <label for="course">Course</label>
+        <select id="course" name="course" required>
+          <option value="" selected disabled>Select your course</option>
+          <option>Hospitality Management</option>
+          <option>Tourism Management</option>
+          <option>Hospitality Services Technology</option>
+          <option>Hospitality Technology</option>
+        </select>
+        <p class="field-note">The course is collected as part of the form. The supplied certificate design will only change the recipient's name.</p>
+
+        <label for="fontFamily">Name font</label>
+        <select id="fontFamily" name="fontFamily">
+          <option value="Great Vibes">Great Vibes – elegant script</option>
+          <option value="Allura">Allura – light script</option>
+          <option value="Alex Brush">Alex Brush – formal script</option>
+          <option value="Playfair Display">Playfair Display – classic</option>
+          <option value="Georgia">Georgia – serif</option>
+        </select>
+
+        <button class="primary-button" type="submit">Update certificate preview</button>
+      </form>
+      <div class="download-actions">
+        <button type="button" id="downloadPng" class="download-button" disabled>Download PNG</button>
+        <button type="button" id="downloadPdf" class="download-button secondary" disabled>Download PDF</button>
+      </div>
+      <p class="privacy-note">Your information is processed in this browser. This static version does not save a registration list or send data to a server.</p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel preview-panel" aria-labelledby="preview-title">
+      <div class="section-heading preview-heading">
+        <span class="step">02</span>
+        <div>
+          <h2 id="preview-title">Certificate preview</h2>
+          <p>Your name will be centered in the recipient name area.</p>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="certificateCanvas" width="2048" height="1448" aria-label="Personalized certificate preview"></canvas>
+      </div>
+      <p class="preview-help">The downloaded files use the full-resolution certificate image.</p>
+    </section>
+  </main>
+
+  <footer>Certificate Generator · Runs in your browser</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
